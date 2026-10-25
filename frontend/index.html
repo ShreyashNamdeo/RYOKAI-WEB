@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ryokai - See the decisions behind your game</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <h2>Ryokai</h2>
+            <a href="/foundations.html">Foundations</a>
+        </nav>
+        
+        <div class="ad-container" data-ad-page="home" data-ad-position="top"></div>
+
+        <div style="text-align: center; margin: 60px 0;">
+            <h1>See the decisions behind your game</h1>
+            <p>AI esports decision-analysis platform.</p>
+            
+            <div class="card" style="max-width: 400px; margin: 0 auto; text-align: left;">
+                <h3>Sign In (Dev Mode)</h3>
+                <form id="login-form">
+                    <input type="text" id="riot_id" placeholder="Riot ID (e.g. Player#NA1)" required style="width:100%; margin-bottom:10px;">
+                    <input type="text" id="region" placeholder="Region (e.g. NA)" required style="width:100%; margin-bottom:10px;">
+                    <button type="submit" style="width:100%;">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 20px;">
+            <div class="card" style="flex: 1;"><h3>Decision Tracking</h3><p>Understand your trades and positioning.</p></div>
+            <div class="card" style="flex: 1;"><h3>Economy Analysis</h3><p>Stop forcing when you shouldn't.</p></div>
+            <div class="card" style="flex: 1;"><h3>Mind Card</h3><p>Share your playstyle signature.</p></div>
+        </div>
+
+        <div class="card" style="text-align: center;">
+            <h3>Join the Waitlist</h3>
+            <input type="email" id="waitlist-email" placeholder="Your email">
+            <button onclick="joinWaitlist()">Join</button>
+        </div>
+    </div>
+    
+    <div id="consent-banner" style="display: none;">
+        <span>We use cookies to improve your experience and show personalized ads.</span>
+        <div>
+            <button onclick="acceptAds(true)">Accept</button>
+            <button onclick="acceptAds(false)" style="background: #333;">Decline</button>
+        </div>
+    </div>
+
+    <script src="/js/track.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ads.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const res = await fetch('/api/auth/dev-login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    riot_id: document.getElementById('riot_id').value,
+                    region: document.getElementById('region').value
+                })
+            });
+            if (res.ok) window.location.href = '/dashboard.html';
+            else alert('Login failed');
+        });
+
+        function joinWaitlist() {
+            const email = document.getElementById('waitlist-email').value;
+            trackEvent('waitlist_join', {email});
+            alert('Joined!');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Ryokai</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Admin Panel</h2>
+        
+        <div class="card" id="login-card">
+            <input type="password" id="admin-token" placeholder="Admin Token">
+            <button onclick="loadStats()">View Traction</button>
+        </div>
+
+        <div id="stats-view" style="display: none;">
+            <div style="display: flex; gap: 20px;">
+                <div class="card" style="flex: 1;">
+                    <h3>Users</h3>
+                    <h2 id="s-users">0</h2>
+                </div>
+                <div class="card" style="flex: 1;">
+                    <h3>Failed Jobs</h3>
+                    <h2 id="s-failed">0</h2>
+                </div>
+                <div class="card" style="flex: 1;">
+                    <h3>Avg Analysis (s)</h3>
+                    <h2 id="s-avg">0</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        async function loadStats() {
+            const token = document.getElementById('admin-token').value;
+            const res = await fetch('/api/admin/traction', {
+                headers: {'X-Admin-Token': token}
+            });
+            if (res.ok) {
+                const data = await res.json();
+                document.getElementById('login-card').style.display = 'none';
+                document.getElementById('stats-view').style.display = 'block';
+                document.getElementById('s-users').innerText = data.users;
+                document.getElementById('s-failed').innerText = data.failed_jobs;
+                document.getElementById('s-avg').innerText = data.avg_analysis_seconds;
+            } else {
+                alert('Invalid token');
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Foundations - Ryokai</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <h2>Ryokai Foundations</h2>
+            <a href="/index.html">Home</a>
+        </nav>
+
+        <div class="ad-container" data-ad-page="foundations" data-ad-position="sidebar"></div>
+
+        <div style="display: flex; gap: 20px;">
+            <div style="flex: 1; border-right: 1px solid #333; padding-right: 20px;">
+                <ul id="nav-list" style="list-style: none; padding: 0;">Loading...</ul>
+            </div>
+            <div style="flex: 3;" id="content">
+                <p>Select a topic from the left.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/js/track.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ads.js"></script>
+    <script>
+        async function loadNav() {
+            const items = await api.get('/api/foundations/');
+            document.getElementById('nav-list').innerHTML = items.map(i => `
+                <li style="margin-bottom: 10px;">
+                    <a href="#" onclick="loadContent('${i.slug}'); return false;">${i.title}</a>
+                </li>
+            `).join('');
+            if (items.length > 0) loadContent(items[0].slug);
+        }
+
+        async function loadContent(slug) {
+            const data = await api.get(`/api/foundations/${slug}`);
+            document.getElementById('content').innerHTML = data.html;
+        }
+
+        loadNav();
+    </script>
+</body>
+</html>

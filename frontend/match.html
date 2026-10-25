@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Match Analysis - Ryokai</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <h2>Match Analysis</h2>
+            <a href="/dashboard.html">Back</a>
+        </nav>
+
+        <div class="card">
+            <h3 id="match-title">Loading Match...</h3>
+            
+            <div id="progress-container" style="display: none; margin: 20px 0;">
+                <p>Analyzing... <span id="progress-text">0</span>%</p>
+                <div style="width: 100%; height: 10px; background: #333; border-radius: 5px;">
+                    <div id="progress-bar" style="height: 100%; width: 0%; background: var(--accent); border-radius: 5px; transition: width 0.2s;"></div>
+                </div>
+            </div>
+
+            <div id="analysis-results" style="display: none;">
+                <h4>Decision Timeline</h4>
+                <div id="timeline" class="timeline"></div>
+                
+                <div id="detail-panel" class="card" style="margin-top: 10px; display: none;"></div>
+
+                <div style="display: flex; gap: 20px; margin-top: 20px;">
+                    <div style="flex: 1;">
+                        <h4>Habits</h4>
+                        <ul id="habits-list"></ul>
+                    </div>
+                    <div style="flex: 1;">
+                        <h4>Strengths</h4>
+                        <ul id="strengths-list"></ul>
+                    </div>
+                </div>
+                
+                <h4>Suggested Drill</h4>
+                <p id="drill-text"></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/js/track.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/match.js"></script>
+</body>
+</html>
